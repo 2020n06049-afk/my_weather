@@ -1,0 +1,98 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> /Contents 8 0 R >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> /Contents 9 0 R >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+7 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+8 0 obj << /Length 3572 >> stream
+0.9 0.9 0.9 RG 0.5 w 50 738 m 562 738 l S
+BT /F2 20 Tf 50 750 Td (Flutter Weather App - Documentation) Tj ET
+BT /F1 11 Tf 50 728 Td (Project: my_weather   |   APIs: Open-Meteo \(No API Key Required\)   |   Date: 2026-12-24) Tj ET
+BT /F2 13 Tf 50 695 Td (1. Overview) Tj ET
+BT /F1 10 Tf 50 678 Td (A minimal Flutter weather application built using only built-in Flutter/Dart features) Tj ET
+BT /F1 10 Tf 50 664 Td (and the official http package. It requires no state-management libraries \(Riverpod,) Tj ET
+BT /F1 10 Tf 50 650 Td (Bloc, Provider\), no GPS/location permissions, and no API keys.) Tj ET
+BT /F2 13 Tf 50 620 Td (2. Features) Tj ET
+BT /F1 10 Tf 50 603 Td (- Search any city via TextField + Search button or keyboard submit.) Tj ET
+BT /F1 10 Tf 50 589 Td (- Default city \(Islamabad\) loads automatically on startup.) Tj ET
+BT /F1 10 Tf 50 575 Td (- Displays CircularProgressIndicator while fetching data.) Tj ET
+BT /F1 10 Tf 50 561 Td (- Clean error messages for empty input, unknown city, or network/API failures.) Tj ET
+BT /F1 10 Tf 50 547 Td (- Shows city name, temperature \(C\), humidity \(%\), wind speed \(km/h\), condition & icon.) Tj ET
+BT /F2 13 Tf 50 517 Td (3. Folder Structure) Tj ET
+BT /F3 9.5 Tf 50 500 Td (lib/) Tj ET
+BT /F3 9.5 Tf 50 486 Td (  main.dart                    App entry point & Material 3 theme) Tj ET
+BT /F3 9.5 Tf 50 472 Td (  models/weather.dart          Weather data model \(5 fields\)) Tj ET
+BT /F3 9.5 Tf 50 458 Td (  services/weather_service.dart  HTTP GET calls to Open-Meteo APIs) Tj ET
+BT /F3 9.5 Tf 50 444 Td (  screens/weather_screen.dart  StatefulWidget UI & weather code mapping) Tj ET
+BT /F3 9.5 Tf 50 430 Td (test/) Tj ET
+BT /F3 9.5 Tf 50 416 Td (  widget_test.dart             Basic smoke test for WeatherApp) Tj ET
+BT /F2 13 Tf 50 386 Td (4. Open-Meteo API Integration) Tj ET
+BT /F1 10 Tf 50 369 Td (Step 1 - Geocoding \(City Name -> Coordinates\):) Tj ET
+BT /F3 8.5 Tf 50 355 Td (GET https://geocoding-api.open-meteo.com/v1/search?name={city}&count=1) Tj ET
+BT /F1 10 Tf 50 335 Td (Step 2 - Forecast \(Coordinates -> Current Weather\):) Tj ET
+BT /F3 8 Tf 50 321 Td (GET https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}) Tj ET
+BT /F3 8 Tf 50 308 Td (    &current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code) Tj ET
+BT /F2 13 Tf 50 278 Td (5. File Reference) Tj ET
+BT /F2 10 Tf 50 261 Td (lib/main.dart \(23 lines\)) Tj ET
+BT /F1 10 Tf 50 247 Td (Initializes WeatherApp with MaterialApp, Material 3 blue seed theme, and WeatherScreen.) Tj ET
+BT /F1 10 Tf 50 233 Td (Uses package:material_ui/material_ui.dart \(required on Flutter v3.47+\).) Tj ET
+BT /F2 10 Tf 50 213 Td (lib/models/weather.dart \(15 lines\)) Tj ET
+BT /F1 10 Tf 50 199 Td (Immutable Weather class with city \(String\), temperature \(double\), humidity \(int\),) Tj ET
+BT /F1 10 Tf 50 185 Td (windSpeed \(double\), and weatherCode \(int\).) Tj ET
+BT /F2 10 Tf 50 165 Td (lib/services/weather_service.dart \(57 lines\)) Tj ET
+BT /F1 10 Tf 50 151 Td (Contains fetchWeather\(String cityName\). Validates input, performs two sequential) Tj ET
+BT /F1 10 Tf 50 137 Td (http.get calls, decodes JSON with dart:convert, and returns a Weather instance.) Tj ET
+BT /F2 10 Tf 50 117 Td (lib/screens/weather_screen.dart \(169 lines\)) Tj ET
+BT /F1 10 Tf 50 103 Td (StatefulWidget managing _weather, _isLoading, and _error. Calls _fetchWeather\('Islamabad'\)) Tj ET
+BT /F1 10 Tf 50 89 Td (in initState\(\), renders search bar, loading spinner, error text, or weather details.) Tj ET
+
+endstream endobj
+9 0 obj << /Length 2192 >> stream
+BT /F2 13 Tf 50 750 Td (6. Weather Code Mapping \(WMO Codes\)) Tj ET
+BT /F3 9.5 Tf 50 728 Td (Code\(s\)       Condition        Material Icon) Tj ET
+BT /F3 9.5 Tf 50 714 Td (----------------------------------------------------) Tj ET
+BT /F3 9.5 Tf 50 700 Td (0             Clear sky        Icons.wb_sunny) Tj ET
+BT /F3 9.5 Tf 50 686 Td (1 - 3         Partly cloudy    Icons.cloud) Tj ET
+BT /F3 9.5 Tf 50 672 Td (45, 48        Foggy            Icons.foggy) Tj ET
+BT /F3 9.5 Tf 50 658 Td (51 - 67       Rainy            Icons.grain) Tj ET
+BT /F3 9.5 Tf 50 644 Td (71 - 77       Snowy            Icons.ac_unit) Tj ET
+BT /F3 9.5 Tf 50 630 Td (80 - 82       Rain showers     Icons.umbrella) Tj ET
+BT /F3 9.5 Tf 50 616 Td (95+           Thunderstorm     Icons.thunderstorm) Tj ET
+BT /F3 9.5 Tf 50 602 Td (Other         Unknown          Icons.cloud_queue) Tj ET
+BT /F2 13 Tf 50 568 Td (7. Setup & Run Commands \(Windows PowerShell\)) Tj ET
+BT /F1 10 Tf 50 550 Td (If 'flutter' is not in PATH, add it for the current session:) Tj ET
+BT /F3 9.5 Tf 50 534 Td ($env:PATH = "D:\\flutter\\bin;$env:PATH") Tj ET
+BT /F1 10 Tf 50 514 Td (Then add http, analyze, test, and run:) Tj ET
+BT /F3 9.5 Tf 50 498 Td (flutter pub add http) Tj ET
+BT /F3 9.5 Tf 50 484 Td (flutter analyze) Tj ET
+BT /F3 9.5 Tf 50 470 Td (flutter test) Tj ET
+BT /F3 9.5 Tf 50 456 Td (flutter run) Tj ET
+BT /F2 13 Tf 50 422 Td (8. Error Handling & Edge Cases) Tj ET
+BT /F1 10 Tf 50 404 Td (- Empty search query: Throws 'Please enter a city name.') Tj ET
+BT /F1 10 Tf 50 390 Td (- City not found \(empty/null results\): Throws 'City "{name}" not found.') Tj ET
+BT /F1 10 Tf 50 376 Td (- Non-200 HTTP status: Throws a descriptive failure message.) Tj ET
+BT /F1 10 Tf 50 362 Td (- Widget lifecycle safety: Uses if \(!mounted\) return; before calling setState\(\).) Tj ET
+BT /F2 13 Tf 50 328 Td (9. Notes on Flutter v3.47+) Tj ET
+BT /F1 10 Tf 50 310 Td (In Flutter v3.47+, package:flutter/material.dart is deprecated in favor of) Tj ET
+BT /F1 10 Tf 50 296 Td (package:material_ui/material_ui.dart. Both lib/main.dart and) Tj ET
+BT /F1 10 Tf 50 282 Td (lib/screens/weather_screen.dart use the updated import.) Tj ET
+
+endstream endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000267 00000 n 
+0000000413 00000 n 
+0000000483 00000 n 
+0000000558 00000 n 
+0000000626 00000 n 
+0000004250 00000 n 
+trailer << /Size 10 /Root 1 0 R >>
+startxref
+6494
+%%EOF
